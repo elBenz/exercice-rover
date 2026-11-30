@@ -4,18 +4,18 @@
 
 **Blocked by:** None (can start immediately)
 
-**Status:** ready-for-agent
+**Status:** done
 
-- [ ] The package builds and type-checks under strict TypeScript, with test, lint and format scripts
-- [ ] Orientation and command are closed union types; coordinates and rover ids are branded
-- [ ] F moves a rover one position forward in each of the four orientations (east is x+1, north is y+1)
-- [ ] L and R turn a rover 90° without moving it
-- [ ] The north-east corner of the grid is a valid position (inclusive bounds)
-- [ ] A rover moving off any edge becomes lost and keeps its last valid position and orientation
-- [ ] A lost rover ignores every remaining command
-- [ ] Several rovers may share a position, and a lost rover leaves nothing that affects later rovers
-- [ ] Rovers in a scenario run sequentially in file order
-- [ ] Each rule above has its own named test, written against the core's public functions only
-- [ ] The command prints `(x, y, O)` per rover, with ` LOST` appended for a lost rover
-- [ ] Golden tests: both examples from the brief produce exactly the expected text
-- [ ] The core performs no I/O and never throws for domain reasons
+- [x] The package builds and type-checks under strict TypeScript, with test, lint and format scripts
+- [x] Orientation and command are closed union types; coordinates and rover ids are branded
+- [x] F moves a rover one position forward in each of the four orientations (east is x+1, north is y+1)
+- [x] L and R turn a rover 90° without moving it
+- [x] The north-east corner of the grid is a valid position (inclusive bounds)
+- [x] A rover moving off any edge becomes lost and keeps its last valid position and orientation
+- [x] A lost rover ignores every remaining command
+- [x] Several rovers may share a position, and a lost rover leaves nothing that affects later rovers
+- [x] Rovers in a scenario run sequentially in file order
+- [x] Each rule above has its own named test, written against the core's public functions only
+- [x] The command prints `(x, y, O)` per rover, with ` LOST` appended for a lost rover
+- [x] Golden tests: both examples from the brief produce exactly the expected text
+- [x] The core performs no I/O and never throws for domain reasons
