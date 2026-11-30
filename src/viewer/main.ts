@@ -200,7 +200,8 @@ function showSnapshot(message: Extract<WorldMessage, { type: "snapshot" }>) {
   if (world === undefined) {
     scene.remove(ground);
     dispose(ground);
-    gridInfo.textContent = "No grid yet. Ask an agent to create one with create_grid.";
+    gridInfo.textContent =
+      "No grid yet. Run a scenario, or ask an agent to create one with create_grid.";
   } else {
     buildGround(world.grid.maxX, world.grid.maxY);
     gridInfo.textContent = `Grid: (0, 0) to (${world.grid.maxX}, ${world.grid.maxY})`;
@@ -276,6 +277,44 @@ function resize() {
 new ResizeObserver(resize).observe(container);
 resize();
 requestAnimationFrame(tick);
+
+// --- Scenario form ----------------------------------------------------------------------------
+
+const form = document.getElementById("scenario") as HTMLFormElement;
+const problemList = document.getElementById("problems") as HTMLElement;
+
+function showProblems(problems: readonly string[]) {
+  problemList.replaceChildren(
+    ...problems.map((problem) => {
+      const item = document.createElement("li");
+      item.textContent = problem;
+      return item;
+    }),
+  );
+}
+
+// On success the scene plays the scenario from the stream, like every other browser.
+form.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const button = form.querySelector("button") as HTMLButtonElement;
+  button.disabled = true;
+  try {
+    const response = await fetch("/scenario", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ text: new FormData(form).get("text") }),
+    });
+    const body = (await response.json()) as {
+      problems?: string[];
+      error?: { message: string };
+    };
+    showProblems(body.problems ?? (body.error ? [body.error.message] : []));
+  } catch {
+    showProblems(["Could not reach the server. Is it running?"]);
+  } finally {
+    button.disabled = false;
+  }
+});
 
 // --- Live stream -------------------------------------------------------------------------------
 

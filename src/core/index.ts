@@ -1,10 +1,16 @@
 export { type CommandProblem, MAX_COMMANDS, parseCommands } from "./commands.ts";
-export { describeCommandProblem, describeWorldError, formatRover } from "./format.ts";
+export {
+  describeCommandProblem,
+  describeScenarioProblem,
+  describeWorldError,
+  formatRover,
+} from "./format.ts";
 export {
   parseScenario,
   runScenario,
   type Scenario,
   type ScenarioProblem,
+  type ScenarioStep,
 } from "./scenario.ts";
 export {
   addRover,

@@ -1,4 +1,5 @@
 import type { CommandProblem } from "./commands.ts";
+import type { ScenarioProblem } from "./scenario.ts";
 import type { Rover, WorldError } from "./world.ts";
 
 /** The brief's output line: `(x, y, O)`, with ` LOST` appended for a lost rover. */
@@ -28,5 +29,22 @@ export function describeCommandProblem(problem: CommandProblem): string {
       return `unknown command "${problem.character}" at position ${problem.position}, expected one of ${problem.allowed.join(", ")}`;
     case "too-many-commands":
       return `${problem.length} commands, the limit is ${problem.limit}`;
+  }
+}
+
+/** One-line description of a scenario problem, prefixed with its line number. */
+export function describeScenarioProblem(problem: ScenarioProblem): string {
+  switch (problem.kind) {
+    case "malformed-line":
+      return problem.expected === "grid"
+        ? `line ${problem.line}: expected a grid line such as "4 8"`
+        : `line ${problem.line}: expected a rover line such as "(2, 3, E) LFRFF"`;
+    case "invalid-world":
+      return `line ${problem.line}: ${describeWorldError(problem.error)}`;
+    case "unknown-orientation":
+      return `line ${problem.line}: unknown orientation "${problem.value}", expected one of ${problem.allowed.join(", ")}`;
+    case "unknown-command":
+    case "too-many-commands":
+      return `line ${problem.line}: ${describeCommandProblem(problem)}`;
   }
 }

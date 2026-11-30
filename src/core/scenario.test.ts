@@ -11,9 +11,9 @@ describe("scenario execution", () => {
   it("rovers run sequentially in file order and are reported in that order", () => {
     const parsed = parseScenario("3 3\n(0, 0, N) F\n(3, 3, S) F\n");
     if (!parsed.ok) throw new Error("expected a valid scenario");
-    const { events } = runScenario(parsed.value);
-    expect(events.map((e) => e.roverId)).toEqual(["rover-1", "rover-2"]);
-    expect(events.map((e) => e.type)).toEqual(["moved", "moved"]);
+    const { steps } = runScenario(parsed.value);
+    expect(steps.map(({ event }) => event.roverId)).toEqual(["rover-1", "rover-2"]);
+    expect(steps.map(({ event }) => event.type)).toEqual(["moved", "moved"]);
   });
 
   it("a lost rover is reported with its last valid position and LOST appended", () => {

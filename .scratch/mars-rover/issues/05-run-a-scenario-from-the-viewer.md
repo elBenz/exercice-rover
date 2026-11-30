@@ -4,13 +4,13 @@
 
 **Blocked by:** 04
 
-**Status:** ready-for-agent
+**Status:** done
 
-- [ ] The viewer has a textarea and one Run button, and no other controls
-- [ ] Running a valid scenario replaces the whole world; rovers get ids in file order
-- [ ] The scene shows the rovers at their initial states, then animates their commands sequentially
-- [ ] The panel shows the same final states the command line prints for that scenario
-- [ ] A refused scenario lists every problem with its line in the page
-- [ ] A refused scenario leaves the current world and scene untouched
-- [ ] Other connected browsers see the scenario play too
-- [ ] Verified by hand with both examples from the brief
+- [x] The viewer has a textarea and one Run button, and no other controls
+- [x] Running a valid scenario replaces the whole world; rovers get ids in file order
+- [x] The scene shows the rovers at their initial states, then animates their commands sequentially
+- [x] The panel shows the same final states the command line prints for that scenario
+- [x] A refused scenario lists every problem with its line in the page
+- [x] A refused scenario leaves the current world and scene untouched
+- [x] Other connected browsers see the scenario play too
+- [x] Verified by hand with both examples from the brief

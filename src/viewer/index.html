@@ -39,6 +39,35 @@
       #rovers .lost {
         color: #ff5a4e;
       }
+      #scenario {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        margin-top: 16px;
+      }
+      #scenario textarea {
+        box-sizing: border-box;
+        width: 100%;
+        min-height: 120px;
+        resize: vertical;
+        font: 13px ui-monospace, monospace;
+        color: inherit;
+        background: #1b0f0a;
+        border: 1px solid #5a3420;
+        border-radius: 4px;
+        padding: 6px;
+      }
+      #scenario button {
+        align-self: flex-start;
+        font: inherit;
+        padding: 4px 16px;
+      }
+      #problems {
+        margin: 0;
+        padding-left: 18px;
+        color: #ff5a4e;
+        font-family: ui-monospace, monospace;
+      }
       .label {
         font: 12px ui-monospace, monospace;
         padding: 1px 4px;
@@ -66,6 +95,16 @@
       <h1>Mars Rover</h1>
       <div id="grid">Connecting…</div>
       <ul id="rovers"></ul>
+      <form id="scenario">
+        <textarea
+          name="text"
+          aria-label="Scenario"
+          placeholder="4 8&#10;(2, 3, E) LFRFF&#10;(0, 2, N) FFLFRFF"
+          required
+        ></textarea>
+        <button type="submit">Run</button>
+        <ul id="problems"></ul>
+      </form>
     </aside>
     <script type="module" src="./main.ts"></script>
   </body>

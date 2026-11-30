@@ -5,6 +5,7 @@ import {
   createWorld,
   type Orientation,
   type Result,
+  type Rover,
   type RoverEvent,
   step,
   type World,
@@ -96,17 +97,20 @@ function isOrientation(value: string): value is Orientation {
   return (ORIENTATIONS as readonly string[]).includes(value);
 }
 
+/** A command's event and the rover state it leaves. */
+export type ScenarioStep = { readonly event: RoverEvent; readonly rover: Rover };
+
 /** Runs each rover's commands in file order, one rover after another. */
-export function runScenario(scenario: Scenario): { world: World; events: readonly RoverEvent[] } {
-  const events: RoverEvent[] = [];
+export function runScenario(scenario: Scenario): { world: World; steps: readonly ScenarioStep[] } {
+  const steps: ScenarioStep[] = [];
   const rovers = scenario.world.rovers.map((initial, index) => {
     let rover = initial;
     for (const command of scenario.programs[index] ?? []) {
       const next = step(scenario.world.grid, rover, command);
       rover = next.rover;
-      events.push(next.event);
+      steps.push(next);
     }
     return rover;
   });
-  return { world: { ...scenario.world, rovers }, events };
+  return { world: { ...scenario.world, rovers }, steps };
 }
