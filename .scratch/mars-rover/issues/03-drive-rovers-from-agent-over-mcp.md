@@ -6,23 +6,23 @@ Before writing the server, check the current MCP SDK documentation for the Strea
 
 **Blocked by:** 02
 
-**Status:** ready-for-agent
+**Status:** ready-for-human (only the manual check from Claude Code is left)
 
-- [ ] One command starts the server; an MCP client connects with one URL
-- [ ] Tool input schemas are declared with Zod, and tool descriptions state the coordinate system, the inclusive bounds and what lost means
-- [ ] `create_grid` replaces the whole world and says so in its response
-- [ ] `add_rover` returns a server-generated id (`rover-1`, `rover-2`, …)
-- [ ] `send_commands` accepts the brief's notation (for example `LFRFF`), normalised for case and whitespace
-- [ ] `send_commands` returns what each command did, plus the rover's final state
-- [ ] Every successful response includes the grid bounds and the state of the rover concerned
-- [ ] `get_world` returns the grid bounds and every rover with its lost flag
-- [ ] A sequence that loses the rover is a success showing the events up to the loss, how many commands were not executed and the last valid state
-- [ ] Commands to an already lost rover are refused, saying where it was lost and advising to add a new rover
-- [ ] A command string with any invalid character moves nothing and names the character and its position
-- [ ] An empty command string is refused and points to `get_world`
-- [ ] An unknown rover id is refused and lists the existing ids
-- [ ] `add_rover` before any grid exists is refused and advises creating a grid first
-- [ ] `add_rover` outside the grid is refused and states the bounds
-- [ ] A refusal leaves the world unchanged and the server running
-- [ ] Round-trip test through the SDK's in-memory client: one happy path (create grid, add rover, send commands, read world) and one refusal (commands to a lost rover) asserting the guidance text
+- [x] One command starts the server; an MCP client connects with one URL
+- [x] Tool input schemas are declared with Zod, and tool descriptions state the coordinate system, the inclusive bounds and what lost means
+- [x] `create_grid` replaces the whole world and says so in its response
+- [x] `add_rover` returns a server-generated id (`rover-1`, `rover-2`, …)
+- [x] `send_commands` accepts the brief's notation (for example `LFRFF`), normalised for case and whitespace
+- [x] `send_commands` returns what each command did, plus the rover's final state
+- [x] Every successful response includes the grid bounds and the state of the rover concerned
+- [x] `get_world` returns the grid bounds and every rover with its lost flag
+- [x] A sequence that loses the rover is a success showing the events up to the loss, how many commands were not executed and the last valid state
+- [x] Commands to an already lost rover are refused, saying where it was lost and advising to add a new rover
+- [x] A command string with any invalid character moves nothing and names the character and its position
+- [x] An empty command string is refused and points to `get_world`
+- [x] An unknown rover id is refused and lists the existing ids
+- [x] `add_rover` before any grid exists is refused and advises creating a grid first
+- [x] `add_rover` outside the grid is refused and states the bounds
+- [x] A refusal leaves the world unchanged and the server running
+- [x] Round-trip test through the SDK's in-memory client: one happy path (create grid, add rover, send commands, read world) and one refusal (commands to a lost rover) asserting the guidance text
 - [ ] Verified by hand from Claude Code: "bring the rover to the north-east corner without losing it" succeeds

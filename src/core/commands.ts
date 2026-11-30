@@ -11,7 +11,7 @@ export type CommandProblem =
   | { readonly kind: "too-many-commands"; readonly length: number; readonly limit: number };
 
 const COMMANDS: readonly Command[] = ["F", "L", "R"];
-const MAX_COMMANDS = 100;
+export const MAX_COMMANDS = 100;
 
 /**
  * Validates a whole command sequence in the brief's notation (for example `LFRFF`).

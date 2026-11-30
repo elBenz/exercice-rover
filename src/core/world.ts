@@ -56,7 +56,7 @@ function toCoordinate(value: number): Coordinate | undefined {
 }
 
 /** Largest allowed grid corner coordinate on either axis. */
-const MAX_GRID_CORNER = 50;
+export const MAX_GRID_CORNER = 50;
 
 export function createWorld(maxX: number, maxY: number): Result<World, WorldError> {
   for (const value of [maxX, maxY]) {
