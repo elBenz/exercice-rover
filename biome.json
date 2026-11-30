@@ -4,5 +4,27 @@
   "files": { "includes": ["**", "!**/dist", "!.scratch", "!**/*.md"] },
   "formatter": { "indentStyle": "space", "indentWidth": 2, "lineWidth": 100 },
   "linter": { "enabled": true },
-  "assist": { "actions": { "source": { "organizeImports": "on" } } }
+  "assist": { "actions": { "source": { "organizeImports": "on" } } },
+  "overrides": [
+    {
+      "includes": ["src/core/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": ["**/server", "**/server/**", "**/viewer", "**/viewer/**"],
+                    "message": "The core must not depend on the server or the viewer."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
 }
