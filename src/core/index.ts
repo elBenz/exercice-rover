@@ -1,3 +1,4 @@
+export { type CommandProblem, parseCommands } from "./commands.ts";
 export { formatRover } from "./format.ts";
 export {
   parseScenario,

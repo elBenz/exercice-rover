@@ -24,6 +24,12 @@ function describeProblem(problem: ScenarioProblem): string {
         : `line ${problem.line}: expected a rover line such as "(2, 3, E) LFRFF"`;
     case "invalid-world":
       return `line ${problem.line}: ${describeWorldError(problem.error)}`;
+    case "unknown-orientation":
+      return `line ${problem.line}: unknown orientation "${problem.value}", expected one of ${problem.allowed.join(", ")}`;
+    case "unknown-command":
+      return `line ${problem.line}: unknown command "${problem.character}" at position ${problem.position}, expected one of ${problem.allowed.join(", ")}`;
+    case "too-many-commands":
+      return `line ${problem.line}: ${problem.length} commands, the limit is ${problem.limit}`;
   }
 }
 
@@ -31,6 +37,8 @@ function describeWorldError(error: WorldError): string {
   switch (error.kind) {
     case "invalid-coordinate":
       return `${error.value} is not a non-negative integer`;
+    case "grid-too-large":
+      return `${error.value} exceeds the grid corner limit of ${error.limit}`;
     case "outside-grid":
       return `(${error.x}, ${error.y}) is outside the grid (0, 0) to (${error.grid.maxX}, ${error.grid.maxY})`;
     case "unknown-rover":

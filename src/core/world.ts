@@ -40,6 +40,7 @@ export type RoverEvent =
 
 export type WorldError =
   | { readonly kind: "invalid-coordinate"; readonly value: number }
+  | { readonly kind: "grid-too-large"; readonly value: number; readonly limit: number }
   | { readonly kind: "outside-grid"; readonly x: number; readonly y: number; readonly grid: Grid }
   | { readonly kind: "unknown-rover"; readonly roverId: string };
 
@@ -54,11 +55,18 @@ function toCoordinate(value: number): Coordinate | undefined {
   return Number.isInteger(value) && value >= 0 ? (value as Coordinate) : undefined;
 }
 
+/** Largest allowed grid corner coordinate on either axis. */
+const MAX_GRID_CORNER = 50;
+
 export function createWorld(maxX: number, maxY: number): Result<World, WorldError> {
-  const x = toCoordinate(maxX);
-  if (x === undefined) return failure({ kind: "invalid-coordinate", value: maxX });
-  const y = toCoordinate(maxY);
-  if (y === undefined) return failure({ kind: "invalid-coordinate", value: maxY });
+  for (const value of [maxX, maxY]) {
+    if (toCoordinate(value) === undefined) return failure({ kind: "invalid-coordinate", value });
+    if (value > MAX_GRID_CORNER) {
+      return failure({ kind: "grid-too-large", value, limit: MAX_GRID_CORNER });
+    }
+  }
+  const x = maxX as Coordinate;
+  const y = maxY as Coordinate;
   return success({ grid: { maxX: x, maxY: y }, rovers: [] });
 }
 
@@ -68,6 +76,9 @@ export function addRover(
   y: number,
   orientation: Orientation,
 ): Result<{ world: World; roverId: RoverId }, WorldError> {
+  for (const value of [x, y]) {
+    if (toCoordinate(value) === undefined) return failure({ kind: "invalid-coordinate", value });
+  }
   const position = toPosition(world.grid, x, y);
   if (position === undefined) return failure({ kind: "outside-grid", x, y, grid: world.grid });
   const id = `rover-${world.rovers.length + 1}` as RoverId;
