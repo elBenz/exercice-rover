@@ -7,23 +7,28 @@
     "node": ">=24"
   },
   "scripts": {
+    "prestart": "npm run build:viewer",
     "start": "node src/server/main.ts",
     "rover": "node src/cli/main.ts",
-    "build": "tsc -p tsconfig.build.json",
-    "typecheck": "tsc --noEmit",
+    "build": "tsc -p tsconfig.build.json && npm run build:viewer",
+    "typecheck": "tsc --noEmit && tsc --noEmit -p src/viewer",
     "test": "vitest run",
     "lint": "biome lint .",
     "format": "biome format --write .",
-    "check": "biome check ."
+    "check": "biome check .",
+    "build:viewer": "vite build src/viewer --outDir ../../dist/viewer --emptyOutDir"
   },
   "devDependencies": {
     "@biomejs/biome": "^2.6.9",
     "@types/node": "^26.6.11",
+    "@types/three": "^0.187.0",
     "typescript": "^7.0.2",
+    "vite": "^8.4.0",
     "vitest": "^5.1.2"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.32.2",
+    "three": "^0.187.0",
     "zod": "^4.6.7"
   }
 }

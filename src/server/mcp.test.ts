@@ -2,13 +2,16 @@ import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { InMemoryTransport } from "@modelcontextprotocol/sdk/inMemory.js";
 import { beforeEach, describe, expect, it } from "vitest";
 import { createMcpServer, type WorldStore } from "./mcp.ts";
+import type { WorldMessage } from "./messages.ts";
 
 let client: Client;
+let published: WorldMessage[];
 
 beforeEach(async () => {
   const store: WorldStore = { world: undefined };
   const [clientTransport, serverTransport] = InMemoryTransport.createLinkedPair();
-  await createMcpServer(store).connect(serverTransport);
+  published = [];
+  await createMcpServer(store, (message) => published.push(message)).connect(serverTransport);
   client = new Client({ name: "test", version: "0" });
   await client.connect(clientTransport);
 });
@@ -140,5 +143,49 @@ describe("create_grid", () => {
       text: "51 exceeds the grid corner limit of 50. Give a north-east corner with integers from 0 to 50.",
     });
     expect(await call("get_world")).toEqual(before);
+  });
+});
+
+describe("published messages for the viewer", () => {
+  it("create_grid publishes a snapshot of the new world", async () => {
+    await call("create_grid", { maxX: 4, maxY: 8 });
+    expect(published).toEqual([
+      { type: "snapshot", world: { grid: { maxX: 4, maxY: 8 }, rovers: [] } },
+    ]);
+  });
+
+  it("add_rover publishes the new rover", async () => {
+    await roverOn(4, 8, 2, 3, "E");
+    expect(published.at(-1)).toEqual({
+      type: "rover-added",
+      rover: { id: "rover-1", position: { x: 2, y: 3 }, orientation: "E", lost: false },
+    });
+  });
+
+  it("send_commands publishes each event with the rover state it leaves, up to the loss", async () => {
+    await roverOn(1, 1, 1, 1, "N");
+    published = [];
+    await call("send_commands", { roverId: "rover-1", commands: "RFF" });
+    expect(published).toEqual([
+      {
+        type: "event",
+        event: { type: "turned", roverId: "rover-1", from: "N", to: "E" },
+        rover: { id: "rover-1", position: { x: 1, y: 1 }, orientation: "E", lost: false },
+      },
+      {
+        type: "event",
+        event: { type: "lost", roverId: "rover-1", at: { x: 1, y: 1 }, orientation: "E" },
+        rover: { id: "rover-1", position: { x: 1, y: 1 }, orientation: "E", lost: true },
+      },
+    ]);
+  });
+
+  it("a refusal publishes nothing", async () => {
+    await roverOn(4, 8, 1, 1, "N");
+    published = [];
+    await call("send_commands", { roverId: "rover-1", commands: "FX" });
+    await call("add_rover", { x: 9, y: 9, orientation: "N" });
+    await call("create_grid", { maxX: 99, maxY: 1 });
+    expect(published).toEqual([]);
   });
 });

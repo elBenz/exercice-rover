@@ -16,6 +16,7 @@ import {
   type RoverId,
   type World,
 } from "../core/index.ts";
+import type { WorldMessage } from "./messages.ts";
 
 /** The single in-memory world shared by every MCP session. */
 export type WorldStore = { world: World | undefined };
@@ -32,7 +33,10 @@ const NO_GRID = "No grid exists yet. Create one with create_grid first.";
 /** A refusal: the world is left unchanged and the text says what to do next. */
 const refuse = (text: string) => ({ ...ok(text), isError: true });
 
-export function createMcpServer(store: WorldStore): McpServer {
+export function createMcpServer(
+  store: WorldStore,
+  publish: (message: WorldMessage) => void,
+): McpServer {
   const server = new McpServer({ name: "mars-rover", version: "0.1.0" });
 
   server.registerTool(
@@ -59,6 +63,7 @@ export function createMcpServer(store: WorldStore): McpServer {
         ? `, replacing the previous one and its ${store.world.rovers.length} rover(s)`
         : "";
       store.world = created.value;
+      publish({ type: "snapshot", world: store.world });
       return ok(
         `Created a new world${replaced}. Grid: ${bounds(created.value.grid)}. No rovers yet: add one with add_rover.`,
       );
@@ -86,6 +91,7 @@ export function createMcpServer(store: WorldStore): McpServer {
       }
       store.world = added.value.world;
       const rover = findRover(store.world, added.value.roverId) as Rover;
+      publish({ type: "rover-added", rover });
       return ok(`Added ${describeRover(rover)}. Grid: ${bounds(store.world.grid)}.`);
     },
   );
@@ -127,18 +133,22 @@ export function createMcpServer(store: WorldStore): McpServer {
       }
       let world = store.world;
       const lines: string[] = [];
+      const changes: WorldMessage[] = [];
       for (const [index, command] of parsed.value.entries()) {
         const applied = applyCommand(world, roverId as RoverId, command);
         if (!applied.ok) throw new Error(`unreachable: ${roverId} was found above`);
         world = applied.value.world;
-        lines.push(`${index + 1}. ${command}: ${describeEvent(applied.value.event)}`);
-        if (applied.value.event.type === "lost") {
+        const { event } = applied.value;
+        changes.push({ type: "event", event, rover: findRover(world, roverId) as Rover });
+        lines.push(`${index + 1}. ${command}: ${describeEvent(event)}`);
+        if (event.type === "lost") {
           const skipped = parsed.value.length - index - 1;
           lines.push(`${skipped} command(s) not executed because the rover is lost.`);
           break;
         }
       }
       store.world = world;
+      for (const change of changes) publish(change);
       const rover = findRover(world, roverId) as Rover;
       const where = rover.lost ? ", its last valid position" : "";
       lines.push(`Final state: ${describeRover(rover)}${where}. Grid: ${bounds(world.grid)}.`);

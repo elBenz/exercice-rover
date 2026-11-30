@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Mars Rover</title>
+    <style>
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+        background: #1b0f0a;
+        color: #f3e6dc;
+        font: 14px/1.4 system-ui, sans-serif;
+      }
+      body {
+        display: flex;
+      }
+      #scene {
+        flex: 1;
+        position: relative;
+        min-width: 0;
+      }
+      #panel {
+        width: 260px;
+        padding: 16px;
+        background: #2a1810;
+        overflow-y: auto;
+      }
+      #panel h1 {
+        font-size: 16px;
+        margin: 0 0 8px;
+      }
+      #rovers {
+        list-style: none;
+        padding: 0;
+        font-family: ui-monospace, monospace;
+      }
+      #rovers .lost {
+        color: #ff5a4e;
+      }
+      .label {
+        font: 12px ui-monospace, monospace;
+        padding: 1px 4px;
+        border-radius: 3px;
+        background: rgb(0 0 0 / 0.55);
+      }
+      .label.lost {
+        background: #c62828;
+        font-weight: bold;
+      }
+      @media (max-width: 640px) {
+        body {
+          flex-direction: column;
+        }
+        #panel {
+          width: auto;
+          max-height: 35%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="scene"></div>
+    <aside id="panel">
+      <h1>Mars Rover</h1>
+      <div id="grid">Connecting…</div>
+      <ul id="rovers"></ul>
+    </aside>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>

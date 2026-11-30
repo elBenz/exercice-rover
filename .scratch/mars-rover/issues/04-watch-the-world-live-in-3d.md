@@ -4,16 +4,16 @@
 
 **Blocked by:** 03
 
-**Status:** ready-for-agent
+**Status:** done
 
-- [ ] The viewer is served by the same server and port as the MCP endpoint
-- [ ] The scene is rendered with Three.js: a flat Mars-coloured plane with visible grid lines, one directional light, an orbit camera with zoom
-- [ ] (0, 0) appears at the south-west corner, with east as x+1 and north as y+1
-- [ ] A rover is assembled from primitives (chassis, six wheels, front mast with camera head, rear solar panel) with an arrow on the ground, so its orientation reads from any angle
-- [ ] Each command is animated, not teleported; a sequence plays one command after another at a fixed duration from a queue
-- [ ] A lost rover stays on its last valid position, turns red and shows a LOST label
-- [ ] A side panel lists each rover's state in the brief's output format, using the core's formatter
-- [ ] A browser opened mid-session shows the world as it is now, with no replay of past events
-- [ ] `create_grid` from an agent resets the scene to the new world
-- [ ] Two browsers show the same world
-- [ ] Verified by hand: driving a rover from an agent moves it in the open viewer
+- [x] The viewer is served by the same server and port as the MCP endpoint
+- [x] The scene is rendered with Three.js: a flat Mars-coloured plane with visible grid lines, one directional light, an orbit camera with zoom
+- [x] (0, 0) appears at the south-west corner, with east as x+1 and north as y+1
+- [x] A rover is assembled from primitives (chassis, six wheels, front mast with camera head, rear solar panel) with an arrow on the ground, so its orientation reads from any angle
+- [x] Each command is animated, not teleported; a sequence plays one command after another at a fixed duration from a queue
+- [x] A lost rover stays on its last valid position, turns red and shows a LOST label
+- [x] A side panel lists each rover's state in the brief's output format, using the core's formatter
+- [x] A browser opened mid-session shows the world as it is now, with no replay of past events
+- [x] `create_grid` from an agent resets the scene to the new world
+- [x] Two browsers show the same world
+- [x] Verified by hand: driving a rover from an agent moves it in the open viewer
