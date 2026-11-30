@@ -6,7 +6,7 @@ Before writing the server, check the current MCP SDK documentation for the Strea
 
 **Blocked by:** 02
 
-**Status:** ready-for-human (only the manual check from Claude Code is left)
+**Status:** done
 
 - [x] One command starts the server; an MCP client connects with one URL
 - [x] Tool input schemas are declared with Zod, and tool descriptions state the coordinate system, the inclusive bounds and what lost means
@@ -25,4 +25,4 @@ Before writing the server, check the current MCP SDK documentation for the Strea
 - [x] `add_rover` outside the grid is refused and states the bounds
 - [x] A refusal leaves the world unchanged and the server running
 - [x] Round-trip test through the SDK's in-memory client: one happy path (create grid, add rover, send commands, read world) and one refusal (commands to a lost rover) asserting the guidance text
-- [ ] Verified by hand from Claude Code: "bring the rover to the north-east corner without losing it" succeeds
+- [x] Verified by hand from Claude Code: "bring the rover to the north-east corner without losing it" succeeds
